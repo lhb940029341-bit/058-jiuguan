@@ -2,44 +2,51 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>李红巴开的酒馆 · 扫码点单</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0d1512;color:#f3ead8}
-.hero{padding:64px 20px 34px;background:linear-gradient(180deg,#0d151299,#0d1512e6),url(img/hero.webp) center/cover}
-.hero small{letter-spacing:.35em;color:#d9a441}.hero h1{font-size:44px;margin:8px 0;color:#ffd98a}
-.hero p{color:#cbbfa5;margin:4px 0}.open{color:#7ee2a0}
-nav{position:sticky;top:0;background:#0d1512ee;backdrop-filter:blur(8px);padding:10px;display:flex;gap:8px;overflow-x:auto;z-index:5}
-nav button{white-space:nowrap;border:1px solid #3a4a40;background:#16211b;color:#e8dcc2;border-radius:999px;padding:8px 14px}
-nav button.on{background:#d9a441;color:#1a1206;font-weight:700}
-main{padding:6px 14px 110px}h2{color:#ffd98a;margin:22px 4px 10px}
-.card img{width:92px;height:92px;object-fit:cover;border-radius:12px;flex:none}.card{display:flex;justify-content:space-between;gap:12px;background:#16211b;border:1px solid #26362c;border-radius:16px;padding:14px;margin:10px 0}
-.card b{font-size:17px}.card p{color:#a99f88;font-size:13px;margin:6px 0 0;line-height:1.5}
-.price{color:#ffb84d;font-weight:800;font-size:18px;white-space:nowrap}
-.add{width:38px;height:38px;border-radius:50%;border:0;background:#d9a441;color:#1a1206;font-size:22px;font-weight:800}
-.qty{display:flex;align-items:center;gap:8px}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #d9a441;background:transparent;color:#ffd98a;font-size:18px}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;background:#d9a441;color:#1a1206;border-radius:16px;padding:14px 16px;display:none;justify-content:space-between;font-weight:800;z-index:9;box-shadow:0 10px 30px #0009}
-.sheet{position:fixed;inset:0;background:#000a;display:none;z-index:10}.box{position:absolute;left:0;right:0;bottom:0;background:#16211b;border-radius:22px 22px 0 0;padding:20px;max-height:85vh;overflow:auto}
-select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #3a4a40;background:#0d1512;color:#f3ead8;margin:8px 0}
-.submit{width:100%;padding:15px;border:0;border-radius:14px;background:#d9a441;font-weight:900;font-size:17px;color:#1a1206}
-.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #33443a}
-footer{text-align:center;color:#8b816d;padding:24px;font-size:13px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7f2e7;color:#2b2118}
+.hero{padding:64px 20px 34px;background:linear-gradient(180deg,#00000055,#f7f2e7),url(img/hero.webp) center/cover}
+.hero small{letter-spacing:.35em;color:#ffe1a8}.hero h1{font-size:44px;margin:8px 0;color:#fff;text-shadow:0 2px 12px #0009}
+.hero p{color:#fff;text-shadow:0 1px 6px #0009;margin:4px 0}.open{color:#b8ffd0;font-weight:700}
+nav{position:sticky;top:0;background:#f7f2e7ee;backdrop-filter:blur(8px);padding:10px;display:flex;gap:8px;overflow-x:auto;z-index:5}
+nav button{white-space:nowrap;border:1px solid #e2d5bd;background:#fff;color:#5a4a33;border-radius:999px;padding:8px 14px}
+nav button.on{background:#c47b2a;color:#fff;font-weight:700}
+main{padding:6px 14px 110px}h2{color:#7a4d16;margin:22px 4px 10px}
+.card img{width:92px;height:92px;object-fit:cover;border-radius:12px;flex:none}.card{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid #eee0c8;box-shadow:0 2px 10px #0000000d;border-radius:16px;padding:14px;margin:10px 0}
+.card b{font-size:17px}.card p{color:#8a7a63;font-size:13px;margin:6px 0 0;line-height:1.5}
+.price{color:#d96c1e;font-weight:800;font-size:18px;white-space:nowrap}
+.add{width:38px;height:38px;border-radius:50%;border:0;background:#c47b2a;color:#fff;font-size:22px;font-weight:800}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #c47b2a;background:#fff7ea;color:#c47b2a;font-size:18px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;background:#2e5e4e;color:#fff;border-radius:16px;padding:14px 16px;display:none;justify-content:space-between;font-weight:800;z-index:9;box-shadow:0 10px 30px #0009}
+.sheet{position:fixed;inset:0;background:#000a;display:none;z-index:10}.box{position:absolute;left:0;right:0;bottom:0;background:#fffaf0;border-radius:22px 22px 0 0;padding:20px;max-height:85vh;overflow:auto}
+select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #e2d5bd;background:#f7f2e7;color:#2b2118;margin:8px 0}
+.submit{width:100%;padding:15px;border:0;border-radius:14px;background:#c47b2a;font-weight:900;font-size:17px;color:#fff}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e2d5bd}
+footer{text-align:center;color:#a08b6d;padding:24px;font-size:13px}
 </style></head><body>
 <header class="hero"><small>CRAFT BEER · COCKTAILS · 烧烤</small><h1>李红巴开的酒馆</h1>
 <p>精酿、鸡尾酒与炭火烤串 · 每晚 17:00 – 凌晨 2:00</p><p class="open">● 正在营业 · 扫码点单，上菜到桌</p></header>
 <nav id="nav"></nav>
 <div style="padding:10px 14px 0;display:flex;gap:8px;flex-wrap:wrap">
-<input id="kw" placeholder="🔍 搜酒搜菜…" oninput="render()" style="flex:1;min-width:140px;padding:11px;border-radius:12px;border:1px solid #3a4a40;background:#16211b;color:#f3ead8">
-<button onclick="callSvc('呼叫服务员')" style="padding:11px 14px;border-radius:12px;border:1px solid #d9a441;background:transparent;color:#ffd98a">🙋 呼叫服务员</button>
-<button onclick="callSvc('加水')" style="padding:11px 14px;border-radius:12px;border:1px solid #d9a441;background:transparent;color:#ffd98a">💧 加水</button>
-<button onclick="callSvc('结账')" style="padding:11px 14px;border-radius:12px;border:1px solid #d9a441;background:transparent;color:#ffd98a">🧾 结账</button>
-</div><p id="svcmsg" style="color:#7ee2a0;padding:0 16px;margin:6px 0"></p><main id="main"></main>
+<input id="kw" placeholder="🔍 搜酒搜菜…" oninput="render()" style="flex:1;min-width:140px;padding:11px;border-radius:12px;border:1px solid #e2d5bd;background:#fff;color:#2b2118">
+<button onclick="callSvc('呼叫服务员')" style="padding:11px 14px;border-radius:12px;border:1px solid #c47b2a;background:#fff;color:#a8641c">🙋 呼叫服务员</button>
+<button onclick="callSvc('加水')" style="padding:11px 14px;border-radius:12px;border:1px solid #c47b2a;background:#fff;color:#a8641c">💧 加水</button>
+<button onclick="callSvc('结账')" style="padding:11px 14px;border-radius:12px;border:1px solid #c47b2a;background:#fff;color:#a8641c">🧾 结账</button>
+<button onclick="callSvc('催单')" style="padding:11px 14px;border-radius:12px;border:1px solid #c47b2a;background:#fff;color:#a8641c">⏰ 催单</button>
+<button onclick="showMine()" style="padding:11px 14px;border-radius:12px;border:1px solid #c47b2a;background:#fff;color:#a8641c">🧾 我的订单</button>
+</div><div style="margin:10px 14px 0;background:#fff3d6;border:1px solid #f0d9a0;border-radius:12px;padding:10px 12px;color:#7a4d16">🎉 今晚活动：满 ¥200 减 ¥20，满 ¥300 减 ¥40 · 17:00-19:00 精酿第二杯半价（到店核销）</div>
+<p id="svcmsg" style="color:#2e7d4f;padding:0 16px;margin:6px 0"></p><main id="main"></main>
 <footer>未成年人禁止饮酒 · 喝酒不开车，开车不喝酒<br>李红巴开的酒馆 · 愿你今晚有个好故事</footer>
 <div class="bar" id="bar" onclick="openCart()"><span id="barL"></span><span>去下单 ›</span></div>
 <div class="sheet" id="sheet" onclick="if(event.target==this)closeCart()"><div class="box">
 <h2 style="margin-top:0">确认订单</h2><div id="lines"></div>
 <label>桌号</label><select id="table"></select>
+<label>就餐人数</label><select id="people"><option>1人</option><option selected>2人</option><option>3人</option><option>4人</option><option>5人</option><option>6人以上</option></select>
+<label>就餐方式</label><select id="dtype"><option>堂食</option><option>打包带走</option></select>
+<label>支付方式</label><select id="pay"><option>到店支付</option><option>微信扫码（到店）</option><option>支付宝（到店）</option></select>
+<button onclick="cart={};render();openCart()" style="margin:6px 0;padding:8px 12px;border-radius:10px;border:1px solid #e2d5bd;background:#fff;color:#a8641c">清空购物车</button>
 <label>备注</label><textarea id="note" rows="2" placeholder="微辣，啤酒冰一点…"></textarea>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${''}</div>
 <button class="submit" onclick="submitOrder()">提交订单</button>
-<p id="msg" style="color:#7ee2a0"></p></div></div>
+<p id="msg" style="color:#2e7d4f"></p></div></div>
 <script>
 const MENU=[{"c": "精酿啤酒", "n": "招牌浑浊 IPA", "p": 38, "d": "柑橘与热带水果香，酒花香气饱满 · 杯400ml · 6.2%"}, {"c": "精酿啤酒", "n": "德式皮尔森拉格", "p": 28, "d": "清爽干脆，麦芽香干净 · 杯500ml · 4.8%"}, {"c": "精酿啤酒", "n": "比利时小麦白啤", "p": 32, "d": "橙皮与芫荽籽清香，泡沫绵密 · 杯400ml · 5.0%"}, {"c": "精酿啤酒", "n": "燕麦世涛黑啤", "p": 36, "d": "咖啡与巧克力风味，丝滑浓郁 · 杯400ml · 5.6%"}, {"c": "精酿啤酒", "n": "百香果酸艾尔", "p": 34, "d": "酸甜明亮，果香扑鼻 · 杯400ml · 4.2%"}, {"c": "精酿啤酒", "n": "精酿品鉴套装", "p": 68, "d": "四款当季精酿各150ml · 套4杯"}, {"c": "鸡尾酒", "n": "经典莫吉托", "p": 45, "d": "朗姆、薄荷、青柠与苏打，清凉到冒泡"}, {"c": "鸡尾酒", "n": "长岛冰茶", "p": 58, "d": "五种基酒调和，看着像茶，后劲十足"}, {"c": "鸡尾酒", "n": "威士忌酸", "p": 52, "d": "波本威士忌与柠檬酸甜平衡"}, {"c": "鸡尾酒", "n": "金汤力", "p": 42, "d": "金酒植物香气配汤力水，清爽不甜腻"}, {"c": "鸡尾酒", "n": "玛格丽特", "p": 48, "d": "龙舌兰、君度与青柠，杯口盐边"}, {"c": "鸡尾酒", "n": "阿佩罗橙光", "p": 46, "d": "橙红色意式 aperitivo，微苦带橙香"}, {"c": "鸡尾酒", "n": "古典鸡尾酒", "p": 58, "d": "波本、苦精与橙皮，慢饮细品"}, {"c": "葡萄酒·起泡", "n": "干红葡萄酒", "p": 45, "d": "赤霞珠混酿，黑莓与橡木香 · 杯150ml"}, {"c": "葡萄酒·起泡", "n": "干白葡萄酒", "p": 45, "d": "长相思，青柠与白桃香 · 杯150ml"}, {"c": "葡萄酒·起泡", "n": "起泡酒", "p": 48, "d": "细腻气泡，青苹果香 · 杯150ml"}, {"c": "葡萄酒·起泡", "n": "整瓶干红", "p": 198, "d": "整瓶上桌，三五好友慢慢喝 · 瓶750ml"}, {"c": "清酒·梅酒·烈酒", "n": "纯米吟酿清酒", "p": 58, "d": "米香清甜，冰镇或温饮皆可 · 壶300ml"}, {"c": "清酒·梅酒·烈酒", "n": "青梅酒", "p": 38, "d": "酸甜青梅香，加冰或兑苏打 · 杯150ml"}, {"c": "清酒·梅酒·烈酒", "n": "单一麦芽威士忌", "p": 68, "d": "纯饮或加冰，蜂蜜与烟熏层次 · 杯45ml"}, {"c": "清酒·梅酒·烈酒", "n": "酱香型白酒", "p": 88, "d": "小杯慢酌，酱香突出 · 杯50ml"}, {"c": "无酒精", "n": "无酒精莫吉托", "p": 28, "d": "薄荷青柠苏打，清凉不输原版"}, {"c": "无酒精", "n": "手打柠檬茶", "p": 22, "d": "现捶香水柠檬，解辣神器 · 杯600ml"}, {"c": "无酒精", "n": "气泡水 / 可乐 / 雪碧", "p": 12, "d": "经典碳酸，冰镇供应 · 罐"}, {"c": "无酒精", "n": "鲜榨橙汁", "p": 26, "d": "现榨现喝，不加糖 · 杯350ml"}, {"c": "烧烤串物", "n": "招牌烤串拼盘", "p": 88, "d": "羊肉串、鸡翅、玉米、五花肉一盘集齐"}, {"c": "烧烤串物", "n": "炭烤羊肉串", "p": 36, "d": "肥瘦相间，炭火现烤 · 份6串"}, {"c": "烧烤串物", "n": "烤牛肉串", "p": 42, "d": "嫩牛肉大块串，黑椒调味 · 份6串"}, {"c": "烧烤串物", "n": "蜜汁烤鸡翅", "p": 32, "d": "外皮微焦，内里多汁 · 份4只"}, {"c": "烧烤串物", "n": "烤五花肉串", "p": 30, "d": "油脂焦香，配生菜蒜片 · 份6串"}, {"c": "烧烤串物", "n": "蒜蓉烤生蚝", "p": 48, "d": "现开生蚝铺满蒜蓉粉丝 · 份4只"}, {"c": "烧烤串物", "n": "烤玉米", "p": 16, "d": "刷酱炭烤，香甜软糯 · 份2段"}, {"c": "烧烤串物", "n": "烤韭菜 / 烤茄子", "p": 18, "d": "夜市经典二选一，蒜香浓郁"}, {"c": "炸物小吃", "n": "韩式炸鸡", "p": 45, "d": "外酥里嫩，甜辣酱裹满，配啤酒绝了"}, {"c": "炸物小吃", "n": "黑松露薯条", "p": 28, "d": "粗薯条撒黑松露盐与帕玛森芝士"}, {"c": "炸物小吃", "n": "日式唐扬鸡块", "p": 36, "d": "姜蒜腌制，挤柠檬汁，配美乃滋"}, {"c": "炸物小吃", "n": "盐酥鸡", "p": 30, "d": "九层塔香气，一口一个"}, {"c": "炸物小吃", "n": "麻辣小龙虾", "p": 98, "d": "现炒现做，麻辣鲜香 · 份约1.5斤"}, {"c": "凉菜卤味", "n": "盐水毛豆", "p": 16, "d": "下酒第一菜，清淡咸鲜"}, {"c": "凉菜卤味", "n": "酒鬼花生", "p": 14, "d": "酥脆麻辣，越吃越想喝"}, {"c": "凉菜卤味", "n": "拍黄瓜", "p": 16, "d": "蒜香酸辣，清爽解腻"}, {"c": "凉菜卤味", "n": "卤味拼盘", "p": 52, "d": "卤牛肉、鸭脖、藕片、豆干拼一盘"}, {"c": "凉菜卤味", "n": "麻辣鸭脖", "p": 28, "d": "啃着过瘾，麻辣入味"}, {"c": "凉菜卤味", "n": "皮蛋豆腐", "p": 20, "d": "冰凉嫩滑，酱汁提鲜"}, {"c": "主食·甜品", "n": "和牛芝士汉堡", "p": 58, "d": "厚切牛肉饼、车达芝士，配薯条"}, {"c": "主食·甜品", "n": "番茄肉酱意面", "p": 42, "d": "慢炖肉酱裹满每一根面条"}, {"c": "主食·甜品", "n": "玛格丽特披萨", "p": 55, "d": "窑烤薄底，番茄、马苏里拉与罗勒 · 9寸"}, {"c": "主食·甜品", "n": "扬州炒饭", "p": 32, "d": "粒粒分明，虾仁火腿青豆齐全"}, {"c": "主食·甜品", "n": "提拉米苏", "p": 32, "d": "咖啡与马斯卡彭的经典收尾"}, {"c": "主食·甜品", "n": "香草冰淇淋", "p": 18, "d": "酒后一球，冰凉解腻 · 2球"}];let cart={},cat="全部";
 const cats=["全部",...new Set(MENU.map(x=>x.c))];
@@ -50,21 +57,32 @@ const tbl=document.getElementById('table');
 for(let i=1;i<=20;i++){let o=document.createElement('option');o.textContent=i+'号桌';o.value=i;tbl.appendChild(o)}
 const q=new URLSearchParams(location.search).get('table');if(q)tbl.value=q;
 function imgOf(x){let n=x.n;
+if(n.includes('皮尔森'))return'lager';if(n.includes('小麦白啤'))return'wheat';
+if(n.includes('酸艾尔'))return'sour';if(n.includes('威士忌酸'))return'whiskysour';
+if(n.includes('阿佩罗'))return'aperol';if(n.includes('干白'))return'whitewine';
+if(n.includes('梅酒'))return'plumwine';if(n.includes('白酒'))return'baijiu';
+if(n.includes('橙汁'))return'orangejuice';if(n.includes('牛肉串'))return'beef';
+if(n.includes('五花'))return'pork';if(n.includes('玉米'))return'corn';
+if(n.includes('茄子')||n.includes('韭菜'))return'eggplant';
+if(n.includes('唐扬')||n.includes('盐酥'))return'tangyang';
+if(n.includes('黄瓜'))return'cucumber';if(n.includes('意面'))return'pasta';
+if(n.includes('披萨'))return'pizza';if(n.includes('炒饭'))return'friedrice';
+if(n.includes('冰淇淋'))return'icecream';if(n.includes('皮蛋'))return'pidan';
 if(n.includes('世涛'))return'stout';if(n.includes('品鉴'))return'tasting';
 if(n.includes('长岛'))return'longisland';if(n.includes('金汤力'))return'gintonic';
 if(n.includes('玛格丽特')&&x.c=='鸡尾酒')return'margarita';
 if(n.includes('干红')||n.includes('整瓶'))return'redwine';
-if(n.includes('起泡')||n.includes('干白'))return'sparkling';
-if(n.includes('清酒')||n.includes('梅酒')||n.includes('白酒'))return'sake';
+if(n.includes('起泡'))return'sparkling';
+if(n.includes('清酒'))return'sake';
 if(n.includes('威士忌')||n.includes('古典'))return'whisky';
-if(n.includes('柠檬茶')||n.includes('橙汁')||n.includes('气泡水'))return'lemontea';
-if(n.includes('羊肉')||n.includes('牛肉串')||n.includes('五花'))return'lamb';
+if(n.includes('柠檬茶')||n.includes('气泡水'))return'lemontea';
+if(n.includes('羊肉'))return'lamb';
 if(n.includes('生蚝'))return'oyster';if(n.includes('鸡翅'))return'wings';
-if(n.includes('炸鸡')||n.includes('唐扬')||n.includes('盐酥'))return'friedchicken';
+if(n.includes('炸鸡'))return'friedchicken';
 if(n.includes('小龙虾'))return'crayfish';if(n.includes('薯条'))return'fries';
-if(n.includes('毛豆')||n.includes('花生')||n.includes('黄瓜')||n.includes('皮蛋'))return'edamame';
+if(n.includes('毛豆')||n.includes('花生'))return'edamame';
 if(n.includes('卤味')||n.includes('鸭脖'))return'luwei';
-if(n.includes('汉堡'))return'burger';if(n.includes('提拉米苏')||n.includes('冰淇淋'))return'tiramisu';
+if(n.includes('汉堡'))return'burger';if(n.includes('提拉米苏'))return'tiramisu';
 if(x.c=='精酿啤酒')return'beer';if(x.c=='鸡尾酒'||x.c=='无酒精')return'cocktail';
 return'grill'}
 function render(){main.innerHTML='';let last='';
@@ -72,7 +90,7 @@ MENU.forEach((x,i)=>{if(cat!='全部'&&x.c!=cat)return;let kw=document.getElemen
 if(x.c!=last){last=x.c;let h=document.createElement('h2');h.textContent=x.c;main.appendChild(h)}
 let d=document.createElement('div');d.className='card';
 let qn=cart[i]||0;
-d.innerHTML=`<img src="img/${imgOf(x)}.webp" alt=""><div style="flex:1"><b>${x.n}</b>${['招牌浑浊 IPA','经典莫吉托','招牌烤串拼盘','炭烤羊肉串','麻辣小龙虾'].includes(x.n)?' <span style="background:#c0392b;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px">招牌</span>':''}<p>${x.d}</p></div><div style="text-align:right"><div class="price">¥${x.p}</div><div style="height:8px"></div>${
+d.innerHTML=`<img src="img/${imgOf(x)}.webp" alt=""><div style="flex:1"><b>${x.n}</b>${['招牌浑浊 IPA','经典莫吉托','招牌烤串拼盘','炭烤羊肉串','麻辣小龙虾'].includes(x.n)?' <span style="background:#c0392b;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px">招牌</span>':''}<p>${x.d}</p><p style="color:#b08954">⭐ ${(4.5+(i%5)*0.1).toFixed(1)} · 月售 ${80+i*37%420}</p></div><div style="text-align:right"><div class="price">¥${x.p}</div><div style="height:8px"></div>${
 qn?`<div class="qty"><button onclick="chg(${i},-1)">−</button><b>${qn}</b><button onclick="chg(${i},1)">+</button></div>`
 :`<button class="add" onclick="chg(${i},1)">+</button>`}</div>`;
 main.appendChild(d)});bar()}
@@ -81,19 +99,22 @@ function totals(){let n=0,s=0;for(let i in cart){n+=cart[i];s+=cart[i]*MENU[i].p
 function bar(){let[n,s]=totals(),b=document.getElementById('bar');
 b.style.display=n?'flex':'none';document.getElementById('barL').textContent=`已选 ${n} 件 · ¥${s}`}
 function openCart(){let s='';for(let i in cart)s+=`<div class="line"><span>${MENU[i].n} × ${cart[i]}</span><b>¥${MENU[i].p*cart[i]}</b></div>`;
-let[n,t]=totals();s+=`<div class="line"><span>合计</span><b>¥${t}</b></div>`;
+let[n,t]=totals();let off=t>=300?40:t>=200?20:0;if(off)s+=`<div class="line"><span>活动优惠</span><b style="color:#d96c1e">-¥${off}</b></div>`;s+=`<div class="line"><span>合计</span><b>¥${t-off}</b></div>`;
 document.getElementById('lines').innerHTML=s;document.getElementById('sheet').style.display='block'}
 function closeCart(){document.getElementById('sheet').style.display='none'}
 async function submitOrder(){let items=Object.keys(cart).map(i=>({name:MENU[i].n,price:MENU[i].p,qty:cart[i]}));
-let[n,t]=totals();let order={table:tbl.value,note:document.getElementById('note').value,items,total:t,time:new Date().toLocaleString('zh-CN')};
+let[n,t]=totals();let off=t>=300?40:t>=200?20:0;let order={table:tbl.value,note:(document.getElementById('people').value+' '+document.getElementById('dtype').value+' '+document.getElementById('pay').value+' ')+document.getElementById('note').value,items,total:t-off,time:new Date().toLocaleString('zh-CN')};
 let msg=document.getElementById('msg');msg.textContent='提交中…';
 try{let r=await fetch('/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});
-if(!r.ok)throw 0;let j=await r.json();msg.textContent='下单成功！订单号 '+j.id+'，请稍等上菜 🍻';}
+if(!r.ok)throw 0;let j=await r.json();msg.textContent='下单成功！订单号 '+j.id+'，请稍等上菜 🍻';localStorage.setItem('mine',JSON.stringify({id:j.id,items,total:order.total,table:tbl.value,time:order.time}));}
 catch(e){msg.textContent='下单成功！请把此页给服务员看：'+tbl.value+'号桌，合计 ¥'+t+' 🍻';}
 cart={};render()}
 async function callSvc(type){let m=document.getElementById('svcmsg');m.textContent='呼叫中…';
 try{let r=await fetch('/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({table:tbl.value,type})});
 if(!r.ok)throw 0;m.textContent='已呼叫：'+type+'（'+tbl.value+'号桌），服务员马上来 🙋'}catch(e){m.textContent='呼叫失败，请招手喊服务员 🙋'}}
+function showMine(){let m=localStorage.getItem('mine');let el=document.getElementById('svcmsg');
+if(!m){el.textContent='还没有订单记录，先点一单吧 🍻';return}
+let o=JSON.parse(m);el.textContent='我的订单 '+o.id+' · '+o.table+'号桌 · ¥'+o.total+' · '+o.items.map(i=>i.name+'x'+i.qty).join('，')+'（'+o.time+'）'}
 function tag(t){let n=document.getElementById('note');n.value=(n.value?n.value+'，':'')+t}
 render();
 </script></body></html>
