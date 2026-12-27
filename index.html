@@ -3,14 +3,14 @@
 <title>李红巴开的酒馆 · 扫码点单</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0d1512;color:#f3ead8}
-.hero{padding:42px 20px 26px;background:radial-gradient(600px 300px at 80% 0,#6b4a1f55,transparent),linear-gradient(160deg,#17352a,#0d1512 70%)}
+.hero{padding:64px 20px 34px;background:linear-gradient(180deg,#0d151299,#0d1512e6),url(img/hero.webp) center/cover}
 .hero small{letter-spacing:.35em;color:#d9a441}.hero h1{font-size:44px;margin:8px 0;color:#ffd98a}
 .hero p{color:#cbbfa5;margin:4px 0}.open{color:#7ee2a0}
 nav{position:sticky;top:0;background:#0d1512ee;backdrop-filter:blur(8px);padding:10px;display:flex;gap:8px;overflow-x:auto;z-index:5}
 nav button{white-space:nowrap;border:1px solid #3a4a40;background:#16211b;color:#e8dcc2;border-radius:999px;padding:8px 14px}
 nav button.on{background:#d9a441;color:#1a1206;font-weight:700}
 main{padding:6px 14px 110px}h2{color:#ffd98a;margin:22px 4px 10px}
-.card{display:flex;justify-content:space-between;gap:12px;background:#16211b;border:1px solid #26362c;border-radius:16px;padding:14px;margin:10px 0}
+.card img{width:92px;height:92px;object-fit:cover;border-radius:12px;flex:none}.card{display:flex;justify-content:space-between;gap:12px;background:#16211b;border:1px solid #26362c;border-radius:16px;padding:14px;margin:10px 0}
 .card b{font-size:17px}.card p{color:#a99f88;font-size:13px;margin:6px 0 0;line-height:1.5}
 .price{color:#ffb84d;font-weight:800;font-size:18px;white-space:nowrap}
 .add{width:38px;height:38px;border-radius:50%;border:0;background:#d9a441;color:#1a1206;font-size:22px;font-weight:800}
@@ -47,7 +47,7 @@ MENU.forEach((x,i)=>{if(cat!='全部'&&x.c!=cat)return;
 if(x.c!=last){last=x.c;let h=document.createElement('h2');h.textContent=x.c;main.appendChild(h)}
 let d=document.createElement('div');d.className='card';
 let qn=cart[i]||0;
-d.innerHTML=`<div><b>${x.n}</b><p>${x.d}</p></div><div style="text-align:right"><div class="price">¥${x.p}</div><div style="height:8px"></div>${
+d.innerHTML=`<img src="img/${x.c=='精酿啤酒'?'beer':(x.c.includes('烧烤')||x.c.includes('炸物')||x.c.includes('凉菜')||x.c.includes('主食'))?'grill':'cocktail'}.webp" alt=""><div style="flex:1"><b>${x.n}</b><p>${x.d}</p></div><div style="text-align:right"><div class="price">¥${x.p}</div><div style="height:8px"></div>${
 qn?`<div class="qty"><button onclick="chg(${i},-1)">−</button><b>${qn}</b><button onclick="chg(${i},1)">+</button></div>`
 :`<button class="add" onclick="chg(${i},1)">+</button>`}</div>`;
 main.appendChild(d)});bar()}
