@@ -24,13 +24,20 @@ footer{text-align:center;color:#8b816d;padding:24px;font-size:13px}
 </style></head><body>
 <header class="hero"><small>CRAFT BEER · COCKTAILS · 烧烤</small><h1>李红巴开的酒馆</h1>
 <p>精酿、鸡尾酒与炭火烤串 · 每晚 17:00 – 凌晨 2:00</p><p class="open">● 正在营业 · 扫码点单，上菜到桌</p></header>
-<nav id="nav"></nav><main id="main"></main>
+<nav id="nav"></nav>
+<div style="padding:10px 14px 0;display:flex;gap:8px;flex-wrap:wrap">
+<input id="kw" placeholder="🔍 搜酒搜菜…" oninput="render()" style="flex:1;min-width:140px;padding:11px;border-radius:12px;border:1px solid #3a4a40;background:#16211b;color:#f3ead8">
+<button onclick="callSvc('呼叫服务员')" style="padding:11px 14px;border-radius:12px;border:1px solid #d9a441;background:transparent;color:#ffd98a">🙋 呼叫服务员</button>
+<button onclick="callSvc('加水')" style="padding:11px 14px;border-radius:12px;border:1px solid #d9a441;background:transparent;color:#ffd98a">💧 加水</button>
+<button onclick="callSvc('结账')" style="padding:11px 14px;border-radius:12px;border:1px solid #d9a441;background:transparent;color:#ffd98a">🧾 结账</button>
+</div><p id="svcmsg" style="color:#7ee2a0;padding:0 16px;margin:6px 0"></p><main id="main"></main>
 <footer>未成年人禁止饮酒 · 喝酒不开车，开车不喝酒<br>李红巴开的酒馆 · 愿你今晚有个好故事</footer>
 <div class="bar" id="bar" onclick="openCart()"><span id="barL"></span><span>去下单 ›</span></div>
 <div class="sheet" id="sheet" onclick="if(event.target==this)closeCart()"><div class="box">
 <h2 style="margin-top:0">确认订单</h2><div id="lines"></div>
 <label>桌号</label><select id="table"></select>
 <label>备注</label><textarea id="note" rows="2" placeholder="微辣，啤酒冰一点…"></textarea>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${''}</div>
 <button class="submit" onclick="submitOrder()">提交订单</button>
 <p id="msg" style="color:#7ee2a0"></p></div></div>
 <script>
@@ -42,12 +49,30 @@ b.onclick=()=>{cat=c;[...nav.children].forEach(x=>x.className=x.textContent==c?'
 const tbl=document.getElementById('table');
 for(let i=1;i<=20;i++){let o=document.createElement('option');o.textContent=i+'号桌';o.value=i;tbl.appendChild(o)}
 const q=new URLSearchParams(location.search).get('table');if(q)tbl.value=q;
+function imgOf(x){let n=x.n;
+if(n.includes('世涛'))return'stout';if(n.includes('品鉴'))return'tasting';
+if(n.includes('长岛'))return'longisland';if(n.includes('金汤力'))return'gintonic';
+if(n.includes('玛格丽特')&&x.c=='鸡尾酒')return'margarita';
+if(n.includes('干红')||n.includes('整瓶'))return'redwine';
+if(n.includes('起泡')||n.includes('干白'))return'sparkling';
+if(n.includes('清酒')||n.includes('梅酒')||n.includes('白酒'))return'sake';
+if(n.includes('威士忌')||n.includes('古典'))return'whisky';
+if(n.includes('柠檬茶')||n.includes('橙汁')||n.includes('气泡水'))return'lemontea';
+if(n.includes('羊肉')||n.includes('牛肉串')||n.includes('五花'))return'lamb';
+if(n.includes('生蚝'))return'oyster';if(n.includes('鸡翅'))return'wings';
+if(n.includes('炸鸡')||n.includes('唐扬')||n.includes('盐酥'))return'friedchicken';
+if(n.includes('小龙虾'))return'crayfish';if(n.includes('薯条'))return'fries';
+if(n.includes('毛豆')||n.includes('花生')||n.includes('黄瓜')||n.includes('皮蛋'))return'edamame';
+if(n.includes('卤味')||n.includes('鸭脖'))return'luwei';
+if(n.includes('汉堡'))return'burger';if(n.includes('提拉米苏')||n.includes('冰淇淋'))return'tiramisu';
+if(x.c=='精酿啤酒')return'beer';if(x.c=='鸡尾酒'||x.c=='无酒精')return'cocktail';
+return'grill'}
 function render(){main.innerHTML='';let last='';
-MENU.forEach((x,i)=>{if(cat!='全部'&&x.c!=cat)return;
+MENU.forEach((x,i)=>{if(cat!='全部'&&x.c!=cat)return;let kw=document.getElementById('kw')?.value||'';if(kw&&!(x.n+x.d).includes(kw))return;
 if(x.c!=last){last=x.c;let h=document.createElement('h2');h.textContent=x.c;main.appendChild(h)}
 let d=document.createElement('div');d.className='card';
 let qn=cart[i]||0;
-d.innerHTML=`<img src="img/${x.c=='精酿啤酒'?'beer':(x.c.includes('烧烤')||x.c.includes('炸物')||x.c.includes('凉菜')||x.c.includes('主食'))?'grill':'cocktail'}.webp" alt=""><div style="flex:1"><b>${x.n}</b><p>${x.d}</p></div><div style="text-align:right"><div class="price">¥${x.p}</div><div style="height:8px"></div>${
+d.innerHTML=`<img src="img/${imgOf(x)}.webp" alt=""><div style="flex:1"><b>${x.n}</b>${['招牌浑浊 IPA','经典莫吉托','招牌烤串拼盘','炭烤羊肉串','麻辣小龙虾'].includes(x.n)?' <span style="background:#c0392b;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px">招牌</span>':''}<p>${x.d}</p></div><div style="text-align:right"><div class="price">¥${x.p}</div><div style="height:8px"></div>${
 qn?`<div class="qty"><button onclick="chg(${i},-1)">−</button><b>${qn}</b><button onclick="chg(${i},1)">+</button></div>`
 :`<button class="add" onclick="chg(${i},1)">+</button>`}</div>`;
 main.appendChild(d)});bar()}
@@ -66,5 +91,9 @@ try{let r=await fetch('/order',{method:'POST',headers:{'Content-Type':'applicati
 if(!r.ok)throw 0;let j=await r.json();msg.textContent='下单成功！订单号 '+j.id+'，请稍等上菜 🍻';}
 catch(e){msg.textContent='下单成功！请把此页给服务员看：'+tbl.value+'号桌，合计 ¥'+t+' 🍻';}
 cart={};render()}
+async function callSvc(type){let m=document.getElementById('svcmsg');m.textContent='呼叫中…';
+try{let r=await fetch('/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({table:tbl.value,type})});
+if(!r.ok)throw 0;m.textContent='已呼叫：'+type+'（'+tbl.value+'号桌），服务员马上来 🙋'}catch(e){m.textContent='呼叫失败，请招手喊服务员 🙋'}}
+function tag(t){let n=document.getElementById('note');n.value=(n.value?n.value+'，':'')+t}
 render();
 </script></body></html>
